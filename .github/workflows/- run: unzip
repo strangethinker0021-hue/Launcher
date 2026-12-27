@@ -1,0 +1,5 @@
+      - run: |
+          unzip -o launcher.zip -d project
+          cp MainActivity.java project/app/src/main/java/com/example/textlauncher/
+          sed -i 's/DeviceDefault.NoActionBar/DeviceDefault.Wallpaper.NoTitleBar/; s/Text Launcher/Launcher/' project/app/src/main/AndroidManifest.xml
+          gradle -p project assembleDebug
