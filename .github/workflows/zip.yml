@@ -12,7 +12,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
-      - run: unzip -o "launcher (1).zip" -d project && gradle -p project assembleDebug
+      - run: |
+          unzip -o "launcher (1).zip" -d project
+          cp MainActivity.java project/app/src/main/java/com/example/textlauncher/
+          gradle -p project assembleDebug
       - uses: actions/upload-artifact@v6
         with:
           name: launcher-apk
